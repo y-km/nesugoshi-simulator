@@ -83,7 +83,7 @@ body{margin:0;padding:12px;overflow-x:hidden;background:var(--bg);color:var(--te
 <div class="label" style="margin-top:12px;">都心を出発</div>
 <div class="slider-row"><input type="range" id="time-slider" min="0" max="210" step="15" value="210"><div class="slider-val" id="time-val">0:30</div></div>
 </div>
-<button id="wake-btn" type="button">寝直す</button><button id="share-btn" type="button">結果を画像で共有</button><div id="share-out" style="display:none;margin-top:8px;"><img id="share-img" alt="共有用画像" style="width:100%;border-radius:4px;"><div style="font-size:12px;color:#9aa39a;margin-top:4px;">画像を長押し／右クリックで保存して、Xに添付してね</div></div></div>
+<button id="wake-btn" type="button">寝直す</button><button id="share-btn" type="button">結果を画像で共有</button><div id="share-out" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:50;align-items:center;justify-content:center;flex-direction:column;padding:16px;box-sizing:border-box;"><img id="share-img" alt="共有用画像" style="width:100%;max-width:640px;border-radius:4px;"><div style="font-size:13px;color:#c8cec8;margin-top:10px;">画像を長押し／右クリックで保存して、Xに添付してね</div><button id="share-close" type="button" style="margin-top:12px;background:var(--bg);color:var(--main);border:1px solid var(--main);border-radius:4px;font-size:15px;padding:10px 32px;cursor:pointer;">閉じる</button></div></div>
 </div>
 <div>
 <div id="ways">
@@ -206,6 +206,7 @@ el("time-slider").addEventListener("input",update);
 el("wake-btn").addEventListener("click",function(){selectedId=STATIONS[Math.floor(Math.random()*STATIONS.length)].id;el("sleep-slider").value=Math.floor(Math.random()*5);el("time-slider").value=Math.floor(Math.random()*15)*15;if(Math.random()<0.12){loopMode=true;loopCount=1+Math.floor(Math.random()*3);}else{loopMode=false;}lastDestName="";buildMap();update();});
 buildMap();update();
 
+el("share-close").addEventListener("click",function(){el("share-out").style.display="none";});
 el("share-btn").addEventListener("click",function(){
  var from=el("result-from").textContent,station=el("result-station").textContent,route=el("result-route").textContent;
  var comment=el("result-comment").textContent;
@@ -229,7 +230,7 @@ el("share-btn").addEventListener("click",function(){
  c.toBlob(function(blob){
   var file=new File([blob],"nesugoshi.png",{type:"image/png"});
   var text=from+"から寝過ごして"+station+"で目覚めました。"+comment+" #寝過ごしシミュレータ";
-  el("share-img").src=URL.createObjectURL(blob);el("share-out").style.display="block";
+  el("share-img").src=URL.createObjectURL(blob);el("share-out").style.display="flex";
   if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],text:text,url:"https://y-km.github.io/nesugoshi-simulator/"}).catch(function(){});}
  },"image/png");
 });
