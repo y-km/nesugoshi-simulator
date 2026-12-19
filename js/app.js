@@ -62,12 +62,12 @@ var sleep=parseInt(el("sleep-slider").value,10);var timeMin=parseInt(el("time-sl
 el("sleep-val").textContent=SLEEP_LABELS[sleep];el("sleep-val").style.color=sleep===3?"#E8D44D":(sleep===4?"#E03A2F":"");el("time-val").textContent=fmtTime(timeMin);
 var st=stationById(selectedId);el("result-from").textContent=st.name;
 var level=levelOf(sleep);var dest;
-if(loopMode){loopCount=Math.min(level+1,Math.max(1,Math.floor((250-timeMin)/60)));var wake=timeMin+loopCount*60;var lc=wake<=210?"山手線を"+loopCount+"周して、元の駅です。まだ帰れます。":(wake<=270?"山手線を"+loopCount+"周して、大崎で駅員に起こされました。":"山手線を"+loopCount+"周して、大崎です。接続はもうありません。");dest={name:wake>210?"大崎":st.name,dist:wake>210?5:0,ride:loopCount*60,first:"4:30",comment:lc};}else{dest=ROUTES[selectedId][selectedRoute].dests[level];}
-el("result-station").textContent=dest.name;el("result-route").textContent="（"+(loopMode?"山手線":(dest.line||ROUTES[selectedId][selectedRoute].line))+"）";var lastRet=LAST_RETURN[dest.name]?parseTime(LAST_RETURN[dest.name]):null;var arriveCheck=timeMin+(dest.ride||Math.round(dest.dist/40*60));var canRet=loopMode?(timeMin+loopCount*60<=210):(lastRet!==null?arriveCheck<=lastRet:(dest.name!=="成田空港"&&arriveCheck<=parseTime("23:45")));
+if(loopMode){var desired=level+1;loopCount=Math.min(desired,Math.max(1,Math.floor((250-timeMin)/60)));var wake=timeMin+desired*60;var lc=wake<=210?"山手線を"+loopCount+"周して、元の駅です。まだ帰れます。":"山手線を"+loopCount+"周して、大崎で駅員に起こされました。";var ride=wake<=210?desired*60:Math.max(loopCount*60,Math.min(desired*60,250-timeMin));dest={name:wake>210?"大崎":st.name,dist:wake>210?5:0,ride:ride,first:"4:30",comment:lc};}else{dest=ROUTES[selectedId][selectedRoute].dests[level];}
+el("result-station").textContent=dest.name;el("result-route").textContent="（"+(loopMode?"山手線":(dest.line||ROUTES[selectedId][selectedRoute].line))+"）";var lastRet=LAST_RETURN[dest.name]?parseTime(LAST_RETURN[dest.name]):null;var arriveCheck=timeMin+(dest.ride||Math.round(dest.dist/40*60));var canRet=loopMode?(dest.name!=="大崎"):(lastRet!==null?arriveCheck<=lastRet:(dest.name!=="成田空港"&&arriveCheck<=parseTime("23:45")));
 if(dest.name!==lastDestName){lastDestName=dest.name;commentIdx=Math.floor(Math.random()*8);}
 var despairList=(DESPAIR_BY_PLACE[dest.name]||[dest.comment]).concat(DESPAIR_EXTRA);el("result-comment").textContent=loopMode?dest.comment:(canRet?SAFE_EXTRA[commentIdx%4]:despairList[commentIdx%despairList.length]);
 var ret=el("result-return");var deadline=DEADLINE[level];
-if(loopMode){var wake2=timeMin+loopCount*60;ret.textContent=wake2<=210?"まだ帰れます":(wake2<=270?"終電は、もうありません":"接続は、もうありません");ret.className=wake2<=210?"ok":"ng";}
+if(loopMode){var wake2=timeMin+dest.ride;ret.textContent=wake2<=210?"まだ帰れます":(wake2<=270?"終電は、もうありません":"接続は、もうありません");ret.className=wake2<=210?"ok":"ng";}
 else if(canRet){ret.textContent=LAST_RETURN[dest.name]?"折り返しの電車が、まだあります（終電 "+LAST_RETURN[dest.name]+"）":"折り返しの電車が、まだあります";ret.className="ok";}
 else{ret.textContent="折り返しの終電は、もうありません";ret.className="ng";}
 ret.id="result-return";
