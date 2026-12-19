@@ -7,7 +7,7 @@ function parseTime(str){var p=str.split(":");var total=parseInt(p[0],10)*60+pars
 function fmtDuration(min){min=Math.max(0,Math.round(min));var h=Math.floor(min/60);var m=min%60;if(h===0)return m+"分";return h+"時間"+m+"分";}
 function fmtYen(n){return n.toLocaleString("ja-JP")+"円";}
 function stationById(id){for(var i=0;i<STATIONS.length;i++){if(STATIONS[i].id===id)return STATIONS[i];}return STATIONS[0];}
-function levelOf(sleep){return [0,0,1,1,2][sleep];}
+function levelOf(sleep){return sleep;}
 var SLEEP_LABELS=["うとうと","うたた寝","寝過ごし","熟睡","爆睡"];
 function poseOf(sleep){return sleep;}
 var LABEL_POS={

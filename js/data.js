@@ -42,7 +42,7 @@ var DESPAIR_BY_PLACE={
 "中央林間":["神奈川県です。","林はありません。","駅前は静かです。"],
 "湘南台":["湘南ではありません。","海は遠いです。","駅前は暗いです。"],
 "久里浜":["半島です。","フェリーは終わっています。","海の匂いがします。"]};
-var DEADLINE=[240,180,120];
+var DEADLINE=[240,210,180,150,120];
 var POSES=[
 {lean:0,arm:0,cheek:0.10,tie:0,zCount:1,zSize:14,zColor:"#888888"},
 {lean:-4,arm:10,cheek:0.30,tie:-6,zCount:3,zSize:20,zColor:"#D8E8D0"},
@@ -51,16 +51,14 @@ var POSES=[
 {lean:-18,arm:52,cheek:1.00,tie:-36,zCount:15,zSize:44,zColor:"#E03A2F"}];
 
 var ROUTES={
-shinjuku:[{line:"中央線",dx:-24,dy:-4,dests:[{name:"立川",dist:27,first:"4:40",comment:"まだ都内です。"},{name:"高尾山口",line:"京王線",dist:53,first:"4:50",comment:"終点です。目の前が山です。"},{name:"小田原",line:"小田急線",dist:80,first:"4:40",comment:"海の近くです。"}]}],
-ikebukuro:[{line:"西武池袋線",dx:-14,dy:2,dests:[{name:"所沢",dist:25,first:"4:45",comment:"埼玉県です。"},{name:"飯能",dist:45,first:"4:50",comment:"埼玉県です。"},{name:"西武秩父",dist:75,first:"5:10",comment:"山の中です。"}]},
-{line:"東武東上線",dx:-11,dy:-9,dests:[{name:"川越",dist:30,first:"4:50",comment:"埼玉県です。"},{name:"小川町",dist:60,first:"5:00",comment:"埼玉県の奥です。"},{name:"寄居",dist:70,first:"5:05",comment:"埼玉県の奥です。"}]},
-{line:"埼京線",dx:-2,dy:-14,dests:[{name:"大宮",dist:25,first:"4:35",comment:"埼玉県です。"},{name:"川越",line:"川越線",dist:40,first:"4:50",comment:"埼玉県です。"},{name:"高麗川",line:"川越線",dist:55,first:"5:00",comment:"埼玉県です。"}]}],
-shibuya:[{line:"東急東横線",dx:-8,dy:16,dests:[{name:"横浜",dist:25,first:"4:40",comment:"神奈川県です。"},{name:"中央林間",line:"東急田園都市線",dist:35,first:"4:50",comment:"神奈川県です。"},{name:"元町・中華街",line:"みなとみらい線",dist:35,first:"4:55",comment:"横浜の先です。"}]}],
-shinagawa:[{line:"京急本線",dx:-14,dy:4,dests:[{name:"横浜",dist:20,first:"4:40",comment:"神奈川県です。"},{name:"金沢文庫",dist:40,first:"4:50",comment:"神奈川県です。"},{name:"浦賀",dist:55,first:"4:55",comment:"半島です。"}]},
-{line:"京急空港線",dx:-4,dy:14,dests:[{name:"羽田空港",dist:15,first:"5:00",comment:"空港ですが、乗る飛行機はありません。"},{name:"羽田空港",dist:15,first:"5:00",comment:"空港ですが、乗る飛行機はありません。"},{name:"羽田空港",dist:15,first:"5:00",comment:"空港ですが、乗る飛行機はありません。"}]},
-{line:"京急久里浜線",dx:8,dy:12,dests:[{name:"京急久里浜",dist:55,first:"4:55",comment:"半島です。"},{name:"三浦海岸",dist:60,first:"4:55",comment:"海の近くです。"},{name:"三崎口",dist:65,first:"4:55",comment:"半島の先端です。"}]}],
-tokyo:[{line:"中央線",dx:-14,dy:-3,dests:[{name:"立川",dist:35,first:"4:40",comment:"まだ都内です。"},{name:"高尾",dist:53,first:"4:45",comment:"山の手前です。"},{name:"大月",dist:85,first:"5:00",comment:"山梨県です。"}]},
-{line:"総武線",dx:24,dy:-4,dests:[{name:"千葉",dist:40,first:"4:40",comment:"千葉県です。"},{name:"成田空港",line:"成田線",dist:70,first:"5:00",comment:"空港ですが、乗る飛行機はありません。"},{name:"銚子",dist:110,first:"5:00",comment:"千葉県の東の端です。"}]},
-{line:"東海道線",dx:-5,dy:11,dests:[{name:"横浜",dist:30,first:"4:40",comment:"神奈川県です。"},{name:"小田原",dist:85,first:"4:40",comment:"海の近くです。"},{name:"熱海",dist:105,first:"4:30",comment:"静岡県です。"}]}],
-ueno:[{line:"宇都宮線",dx:-3,dy:-14,dests:[{name:"大宮",dist:25,first:"4:35",comment:"埼玉県です。"},{name:"高崎",line:"高崎線",dist:105,first:"4:35",comment:"群馬県です。"},{name:"宇都宮",dist:110,first:"4:40",comment:"栃木県です。"}]},
-{line:"常磐線",dx:13,dy:-3,dests:[{name:"取手",dist:40,first:"4:45",comment:"茨城県です。"},{name:"土浦",dist:65,first:"4:55",comment:"茨城県です。"},{name:"勝田",dist:110,first:"5:05",comment:"茨城県です。"}]}]};
+shinjuku:[{line:"中央線",dx:-24,dy:-4,dests:[{name:"立川",dist:27,first:"4:40",comment:"まだ都内です。"},{name:"八王子",dist:40,first:"4:45",comment:"まだ都内です。"},{name:"高尾山口",line:"京王線",dist:53,first:"4:50",comment:"終点です。目の前が山です。"},{name:"相模大野",line:"小田急線",dist:60,first:"4:50",comment:"神奈川県です。"},{name:"小田原",line:"小田急線",dist:80,first:"4:40",comment:"海の近くです。"}]}],
+ikebukuro:[{line:"西武池袋線",dx:-14,dy:2,dests:[{name:"所沢",dist:25,first:"4:45",comment:"埼玉県です。"},{name:"狭山ヶ丘",dist:35,first:"4:50",comment:"埼玉県です。"},{name:"飯能",dist:45,first:"4:50",comment:"埼玉県です。"},{name:"芦ヶ久保",dist:65,first:"5:05",comment:"山の中です。"},{name:"西武秩父",dist:75,first:"5:10",comment:"山の中です。"}]},
+{line:"東武東上線",dx:-11,dy:-9,dests:[{name:"川越",dist:30,first:"4:50",comment:"埼玉県です。"},{name:"坂戸",dist:45,first:"4:55",comment:"埼玉県です。"},{name:"小川町",dist:60,first:"5:00",comment:"埼玉県の奥です。"},{name:"男衾",dist:65,first:"5:05",comment:"埼玉県の奥です。"},{name:"寄居",dist:70,first:"5:05",comment:"埼玉県の奥です。"}]},
+{line:"埼京線",dx:-2,dy:-14,dests:[{name:"戸田公園",dist:15,first:"4:40",comment:"埼玉県です。"},{name:"大宮",dist:25,first:"4:35",comment:"埼玉県です。"},{name:"川越",line:"川越線",dist:40,first:"4:50",comment:"埼玉県です。"},{name:"武蔵高萩",line:"川越線",dist:48,first:"4:55",comment:"埼玉県です。"},{name:"高麗川",line:"川越線",dist:55,first:"5:00",comment:"埼玉県です。"}]}],
+shibuya:[{line:"東急東横線",dx:-8,dy:16,dests:[{name:"武蔵小杉",dist:15,first:"4:40",comment:"神奈川県です。"},{name:"横浜",dist:25,first:"4:40",comment:"神奈川県です。"},{name:"中央林間",line:"東急田園都市線",dist:35,first:"4:50",comment:"神奈川県です。"},{name:"元町・中華街",line:"みなとみらい線",dist:38,first:"4:55",comment:"横浜の先です。"},{name:"湘南台",line:"相鉄線",dist:45,first:"4:55",comment:"神奈川県です。"}]}],
+shinagawa:[{line:"京急線",dx:-10,dy:10,dests:[{name:"羽田空港",line:"京急空港線",dist:15,first:"5:00",comment:"空港ですが、乗る飛行機はありません。"},{name:"横浜",line:"京急本線",dist:20,first:"4:40",comment:"神奈川県です。"},{name:"金沢文庫",line:"京急本線",dist:40,first:"4:50",comment:"神奈川県です。"},{name:"京急久里浜",line:"京急久里浜線",dist:55,first:"4:55",comment:"半島です。"},{name:"三崎口",line:"京急久里浜線",dist:65,first:"4:55",comment:"半島の先端です。"}]}],
+tokyo:[{line:"中央線",dx:-14,dy:-3,dests:[{name:"立川",dist:35,first:"4:40",comment:"まだ都内です。"},{name:"八王子",dist:48,first:"4:45",comment:"まだ都内です。"},{name:"高尾",dist:53,first:"4:45",comment:"山の手前です。"},{name:"四方津",dist:70,first:"4:55",comment:"山の中です。"},{name:"大月",dist:85,first:"5:00",comment:"山梨県です。"}]},
+{line:"総武線",dx:24,dy:-4,dests:[{name:"千葉",dist:40,first:"4:40",comment:"千葉県です。"},{name:"佐倉",dist:55,first:"4:50",comment:"千葉県です。"},{name:"成田",line:"成田線",dist:65,first:"4:55",comment:"千葉県です。"},{name:"成田空港",line:"成田線",dist:70,first:"5:00",comment:"空港ですが、乗る飛行機はありません。"},{name:"銚子",dist:110,first:"5:00",comment:"千葉県の東の端です。"}]},
+{line:"東海道線",dx:-5,dy:11,dests:[{name:"横浜",dist:30,first:"4:40",comment:"神奈川県です。"},{name:"大船",dist:50,first:"4:40",comment:"神奈川県です。"},{name:"平塚",dist:65,first:"4:40",comment:"海の近くです。"},{name:"小田原",dist:85,first:"4:40",comment:"海の近くです。"},{name:"熱海",dist:105,first:"4:30",comment:"静岡県です。"}]}],
+ueno:[{line:"宇都宮線",dx:-3,dy:-14,dests:[{name:"大宮",dist:25,first:"4:35",comment:"埼玉県です。"},{name:"熊谷",line:"高崎線",dist:65,first:"4:40",comment:"埼玉県です。"},{name:"小山",dist:80,first:"4:40",comment:"栃木県です。"},{name:"高崎",line:"高崎線",dist:105,first:"4:35",comment:"群馬県です。"},{name:"宇都宮",dist:110,first:"4:40",comment:"栃木県です。"}]},
+{line:"常磐線",dx:13,dy:-3,dests:[{name:"柏",dist:30,first:"4:40",comment:"千葉県です。"},{name:"取手",dist:40,first:"4:45",comment:"茨城県です。"},{name:"土浦",dist:65,first:"4:55",comment:"茨城県です。"},{name:"水戸",dist:100,first:"5:00",comment:"茨城県です。"},{name:"勝田",dist:110,first:"5:05",comment:"茨城県です。"}]}]};
